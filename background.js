@@ -65,6 +65,22 @@ async function checkAndLogin(tabId) {
             }
         }
 
+        // Single-step authorization page: one 'Confirm and continue' button
+        if (isSignInPage(currentURL)) {
+            const confirmButton = await waitForElement(() => Array.from(document.querySelectorAll('button'))
+                .find(button => button.textContent.trim() === 'Confirm and continue'), 5000);
+
+            if (confirmButton) {
+                confirmButton.click();
+                console.log('Clicked on Confirm and continue button');
+
+                // Give the approval request time to be sent before closing the tab
+                await wait(1500);
+
+                chrome.runtime.sendMessage({ action: 'closeTab', tabId: tabId });
+            }
+        }
+
     } catch (error) {
         console.error('An error occurred:', error);
     }
@@ -80,6 +96,10 @@ async function checkAndLogin(tabId) {
 
     function isNewUserConsentPage(url) {
         return isUserConsentPage(url);
+    }
+
+    function isSignInPage(url) {
+        return /^https:\/\/[^./]+\.signin\.aws\//.test(url);
     }
 
     function wait(ms) {

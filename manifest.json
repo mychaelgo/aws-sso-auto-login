@@ -41,7 +41,8 @@
     "https://device.sso.sa-east-1.amazonaws.com/*",
     "https://device.sso.us-gov-east-1.amazonaws.com/*",
     "https://device.sso.us-gov-west-1.amazonaws.com/*",
-    "https://*.awsapps.com/start/*"
+    "https://*.awsapps.com/start/*",
+    "https://*.signin.aws/*"
   ],
   "background": {
     "service_worker": "background.js"
